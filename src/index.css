@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0a0a1a;
+  --color-secondary: #b0b0cc;
+  --color-tertiary: #12122a;
+  --color-accent: #00f0ff;
+  
+  /* Strictly enforce hex for all theme colors to avoid html2canvas oklab issues */
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-purple-500: #a855f7;
+  --color-purple-600: #9333ea;
+  --color-emerald-500: #10b981;
+  --color-amber-500: #f59e0b;
+  --color-red-500: #ef4444;
+  --color-green-500: #22c55e;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+}
+
+@layer base {
+  /* ========== LIGHT MODE ========== */
+  :root {
+    --bg-primary: #f0f2f5;
+    --bg-secondary: #e4e7ec;
+    --bg-tertiary: #ffffff;
+    --text-primary: #1a1a2e;
+    --text-secondary: #555580;
+    --border-color: rgba(0, 136, 204, 0.15);
+    --accent-color: #0088cc;
+    --accent-hover: #006699;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-border: rgba(0, 136, 204, 0.12);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+    --glow-color: rgba(0, 136, 204, 0.3);
+  }
+
+  /* ========== DARK MODE ========== */
+  html.dark :root {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #080820;
+    --bg-tertiary: #12122a;
+    --text-primary: #e0e0ff;
+    --text-secondary: #8888aa;
+    --border-color: rgba(0, 240, 255, 0.15);
+    --accent-color: #00f0ff;
+    --accent-hover: #00c8d4;
+    --card-bg: rgba(18, 18, 42, 0.75);
+    --card-border: rgba(0, 240, 255, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+    --glow-color: rgba(0, 240, 255, 0.2);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.5s, color 0.5s;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #00f0ff, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
